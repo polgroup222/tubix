@@ -132,6 +132,7 @@
       <label>Телефон*<input type="tel" name="Телефон" id="f-phone" placeholder="+38 (0__) ___-__-__" required autocomplete="tel"></label>
       <label>Пошта<input type="email" name="Пошта" placeholder="you@example.com" autocomplete="email"></label>
       <label>Ім'я*<input type="text" name="Ім'я" placeholder="Як до вас звертатися" required autocomplete="name"></label>
+      <div class="qty-row"><span>Кількість, шт</span><div class="qty" data-qty><button type="button" data-q="-1" aria-label="Менше">−</button><output id="f-qty">1</output><button type="button" data-q="1" aria-label="Більше">+</button></div></div>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
       <div class="picked" id="picked" hidden></div>
       <button class="btn btn-orange btn-block" type="submit">Надіслати заявку</button>
@@ -193,6 +194,7 @@
   <div class="modal-box">
     <button class="modal-x" aria-label="Закрити" onclick="closeModal()">×</button>
     <h3 id="m-title">Замовлення</h3>
+    <div class="qty-row"><span>Кількість, шт</span><div class="qty" data-qty><button type="button" data-q="-1" aria-label="Менше">−</button><output>1</output><button type="button" data-q="1" aria-label="Більше">+</button></div></div>
     <p>Замовлення приймаємо по телефону. Подзвоніть або залиште заявку, і ми передзвонимо.</p>
     <a class="btn btn-orange btn-block" data-phone-link href="tel:+380735299604">📞 <span data-phone-text>+38 (073) 529-96-04</span></a>
     <button class="btn btn-outline btn-block" onclick="toForm()">Залишити заявку</button>

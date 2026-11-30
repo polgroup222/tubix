@@ -27,13 +27,22 @@
       '<button class="btn btn-orange btn-block" data-buy="' + i + '">Купити</button></div></article>';
   }).join('');
 
-  var chosen = '';
+  var chosen = '', qty = 1;
+  function setQty(n) {
+    qty = Math.max(1, Math.min(99, n));
+    document.querySelectorAll('[data-qty] output').forEach(function (o) { o.textContent = qty; });
+  }
+  document.addEventListener('click', function (e) {
+    var q = e.target.closest('[data-q]');
+    if (q) setQty(qty + (+q.dataset.q));
+  });
   var modal = document.getElementById('modal');
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-buy]');
     if (!b) return;
     var p = products[+b.dataset.buy];
     chosen = p.name + ' (' + p.size + ') — ' + fmt(p.price);
+    setQty(1);
     document.getElementById('m-title').textContent = p.name;
     modal.hidden = false;
   });
@@ -74,10 +83,10 @@
     btn.disabled = true; btn.textContent = 'Надсилаємо…';
     fetch(C.orderUrl.replace(/\/$/, '') + '/order', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phone: fd.get('Телефон'), email: email, name: name, product: fd.get('Товар') || '', website: fd.get('_honey') || '' })
+      body: JSON.stringify({ phone: fd.get('Телефон'), email: email, name: name, product: fd.get('Товар') || '', qty: qty, website: fd.get('_honey') || '' })
     }).then(function (r) { return r.json(); }).then(function (r) {
       if (!r.ok) throw new Error(r.error);
-      form.reset(); document.getElementById('picked').hidden = true;
+      form.reset(); setQty(1); chosen = ''; document.getElementById('picked').hidden = true;
       msg.textContent = 'Дякуємо! Заявку прийнято, ми скоро передзвонимо.'; msg.classList.add('ok');
     }).catch(function () {
       msg.innerHTML = 'Не вдалося надіслати. Зателефонуйте нам: <a href="tel:' + C.phoneTel + '">' + C.phoneText + '</a>'; msg.classList.add('err');

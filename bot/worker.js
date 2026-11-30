@@ -71,6 +71,7 @@ export default {
       try { d = await req.json(); } catch { return json({ ok: false, error: 'bad json' }, 400, cors); }
       if (d.website) return json({ ok: true }, 200, cors); // honeypot від спам-ботів
       const phone = clean(d.phone, 30), email = clean(d.email, 80), name = clean(d.name, 60), product = clean(d.product, 120);
+      const qty = Math.max(1, Math.min(99, parseInt(d.qty, 10) || 1));
       if (phone.replace(/\D/g, '').length < 10 || !name) return json({ ok: false, error: 'invalid' }, 400, cors);
       const ids = chatIds(env);
       if (!ids.length) return json({ ok: false, error: 'CHAT_ID не задано' }, 500, cors);
@@ -81,6 +82,7 @@ export default {
         `✉️ Пошта: ${email || '—'}\n` +
         `👤 Ім'я: ${name}` +
         (product ? `\n🛒 Товар: ${product}` : '') +
+        `\n🔢 Кількість: ${qty} шт` +
         `\n\n⚪ Статус: не взято в роботу`;
       let sent = 0;
       for (const id of ids) {

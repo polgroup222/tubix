@@ -13,3 +13,7 @@
 Адресу Worker вписати в `config.js` → `orderUrl`.
 
 Сайт публікується з гілки `gh-pages`: зміни треба пушити і в `main`, і в `gh-pages`.
+
+## Граф проєкту
+`graphify-out/graph.html` (сіра тема з темними крапками), звіт `graphify-out/GRAPH_REPORT.md`.
+Оновлення: `tools/update-graph.sh` (потрібен `pip install graphifyy`).

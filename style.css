@@ -209,3 +209,9 @@ h2{font-size:clamp(28px,5vw,44px);font-weight:900;text-align:center;margin-botto
 .reviews-cta{max-width:640px;margin:0 auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 20px}
 .reviews-cta p{margin:0 0 18px;font-size:17px}
 @media (max-width:760px){.prod-img{aspect-ratio:1/1}}
+
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;font-weight:700;font-size:14px}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--ice2)}
+.qty button{width:44px;height:44px;border:0;background:none;font:800 22px Nunito,sans-serif;color:var(--ink);cursor:pointer}
+.qty button:hover{background:var(--orange);color:#fff}
+.qty output{min-width:44px;text-align:center;font-weight:900;font-size:18px}
