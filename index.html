@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUBIX — тюбінги (плюшки) та санки з доставкою по Україні</title>
+<meta name="description" content="TUBIX: тюбінги, плюшки та санки для дітей і дорослих. Доставка Новою Поштою по всій Україні, оплата при отриманні. Оптом для Львова та Карпат.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="promo" id="promo">
+  <span>🎅 <b>-15% до Миколая</b> — промокод <b>MYKOLA15</b></span>
+  <button class="promo-close" aria-label="Закрити" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a href="#" class="logo">TUBIX <span>✶</span></a>
+    <nav class="nav" id="nav">
+      <a href="#catalog">Каталог</a>
+      <a href="#sizes">Розміри</a>
+      <a href="#b2b">Оптом</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#order" class="nav-cta">Залишити заявку</a>
+    </nav>
+    <a class="header-phone" data-phone-link href="tel:+380671234567">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span data-phone-text>+38 (067) 123-45-67</span>
+    </a>
+    <button class="burger" aria-label="Меню" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="flake f1">✶</div><div class="flake f2">✶</div><div class="flake f3">✶</div>
+  <div class="wrap hero-in">
+    <h1>Найшвидший шлях з гірки — на&nbsp;плюшці!</h1>
+    <p class="lead">Якісні тюбінги та санки з доставкою по всій Україні</p>
+    <div class="hero-btns">
+      <a href="#hits" class="btn btn-orange">Обрати плюшку</a>
+      <a href="#b2b" class="btn btn-ghost">Оптом для бізнесу</a>
+    </div>
+    <a class="hero-call" data-phone-link href="tel:+380671234567">📞 Замовити по телефону: <b data-phone-text>+38 (067) 123-45-67</b></a>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40 Q360 100 720 50 T1440 30 V90 H0z" fill="#fff"/></svg>
+</section>
+
+<!-- TRUST -->
+<section class="trust wrap">
+  <div class="trust-card">
+    <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 18.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm12 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/></svg>
+    <b>Доставка Новою Поштою</b><span>1–2 дні по всій Україні</span>
+  </div>
+  <div class="trust-card">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M16 14h2"/></svg>
+    <b>Оплата при отриманні</b><span>Готівка або карткою</span>
+  </div>
+  <div class="trust-card">
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+    <b>Гарантія 6 місяців</b><span>На всі товари</span>
+  </div>
+  <div class="trust-card">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 10h.01M15 10h.01"/></svg>
+    <b>Понад 1000 клієнтів</b><span>Задоволені покупці</span>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="section" id="catalog">
+  <div class="wrap">
+    <h2>Наш каталог <span class="snow">❄️</span></h2>
+    <div class="cats">
+      <a href="#hits" class="cat" style="--img:url(img/cat-tubes.svg)"><i class="tag">Хіт</i><b>Тюбінги</b></a>
+      <a href="#hits" class="cat" style="--img:url(img/cat-sleds.svg)"><b>Санки</b></a>
+      <a href="#hits" class="cat" style="--img:url(img/cat-kids.svg)"><i class="tag">Новинка</i><b>Дитячі моделі</b></a>
+      <a href="#hits" class="cat" style="--img:url(img/cat-sets.svg)"><i class="tag">Вигідно</i><b>Комплекти</b></a>
+      <a href="#b2b" class="cat cat-wide" style="--img:url(img/cat-b2b.svg)"><i class="tag">Для бізнесу</i><b>Оптові пропозиції</b></a>
+    </div>
+  </div>
+</section>
+
+<!-- HITS -->
+<section class="section section-ice" id="hits">
+  <div class="wrap">
+    <h2>Хіти продажів <span class="snow">❄️</span></h2>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<!-- SIZES -->
+<section class="section" id="sizes">
+  <div class="wrap">
+    <h2>Як обрати розмір?</h2>
+    <p class="sub">Підберіть тюбінг за віком та вагою</p>
+    <div class="sizes">
+      <div class="size"><div class="size-d" style="--s:.55">70 см</div><b>3–7 років</b><span>до 40 кг</span></div>
+      <div class="size"><div class="size-d" style="--s:.65">80 см</div><b>6–10 років</b><span>до 60 кг</span></div>
+      <div class="size"><div class="size-d" style="--s:.8">100 см</div><b>10–14 років</b><span>до 90 кг</span></div>
+      <div class="size hot"><div class="size-d" style="--s:.95">120 см</div><b>Підлітки та дорослі</b><span>до 150 кг</span></div>
+    </div>
+    <p class="note">Не впевнені? Зателефонуйте — підберемо розмір за 2 хвилини: <a data-phone-link href="tel:+380671234567" data-phone-text>+38 (067) 123-45-67</a></p>
+  </div>
+</section>
+
+<!-- B2B + ORDER -->
+<section class="navy" id="b2b">
+  <div class="flake f4">✶</div>
+  <div class="wrap navy-in">
+    <div class="b2b-text">
+      <i class="tag">Для бізнесу</i>
+      <h2>Оптом для прокатів, баз відпочинку та магазинів</h2>
+      <ul class="ticks">
+        <li>Знижки від 10 штук, гуртовий прайс за запитом</li>
+        <li>Доставка по Львову та в Карпати (Буковель, Славське, Яремче)</li>
+        <li>Брендування тюбінгів вашим логотипом</li>
+        <li>Безготівковий розрахунок, документи для ФОП/ТОВ</li>
+      </ul>
+      <a class="btn btn-orange" data-phone-link href="tel:+380671234567">📞 Подзвонити менеджеру</a>
+    </div>
+
+    <form class="order" id="order" novalidate>
+      <h3>Залиште заявку</h3>
+      <p>Передзвонимо за 15 хвилин і оформимо замовлення</p>
+      <input type="hidden" name="Товар" id="f-product" value="">
+      <label>Телефон*<input type="tel" name="Телефон" id="f-phone" placeholder="+38 (0__) ___-__-__" required autocomplete="tel"></label>
+      <label>Ім'я*<input type="text" name="Ім'я" placeholder="Як до вас звертатися" required autocomplete="name"></label>
+      <label>Пошта<input type="email" name="Пошта" placeholder="you@example.com" autocomplete="email"></label>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+      <div class="picked" id="picked" hidden></div>
+      <button class="btn btn-orange btn-block" type="submit">Надіслати заявку</button>
+      <div class="form-msg" id="form-msg" role="status"></div>
+      <small>Або одразу телефонуйте: <a data-phone-link href="tel:+380671234567" data-phone-text>+38 (067) 123-45-67</a></small>
+    </form>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="wrap">
+    <h2>Відгуки</h2>
+    <div class="reviews-cta">
+      <p>Каталися з TUBIX? Надішліть фото з гірки та пару слів у Telegram, і ми опублікуємо ваш відгук тут і в нашому каналі.</p>
+      <a class="btn btn-orange" data-tg-link href="https://t.me/">Надіслати відгук у Telegram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-ice">
+  <div class="wrap faq">
+    <h2>Питання та відповіді</h2>
+    <details><summary>Як замовити?</summary><p>Зателефонуйте нам або залиште заявку на сайті (телефон, ім'я, пошта). Менеджер передзвонить, уточнить розмір і колір та оформить відправку.</p></details>
+    <details><summary>Скільки триває доставка?</summary><p>Новою Поштою 1–2 дні по Україні. По Львову можлива доставка кур'єром у день замовлення.</p></details>
+    <details><summary>Чи можна оплатити при отриманні?</summary><p>Так, накладеним платежем у відділенні — готівкою або карткою.</p></details>
+    <details><summary>Що робити, якщо тюбінг пошкодився?</summary><p>На всі товари гарантія 6 місяців. Камеру замінимо або відремонтуємо.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <a href="#" class="logo logo-light">TUBIX <span>✶</span></a>
+      <p>Тюбінги та санки для всієї родини. Львів · Карпати · вся Україна.</p>
+    </div>
+    <div>
+      <b>Контакти</b>
+      <a data-phone-link href="tel:+380671234567" data-phone-text>+38 (067) 123-45-67</a>
+      <a data-tg-link href="https://t.me/">Telegram-канал</a>
+    </div>
+    <div>
+      <b>Покупцям</b>
+      <a href="#catalog">Каталог</a><a href="#sizes">Розміри</a><a href="#b2b">Оптом</a>
+    </div>
+  </div>
+  <div class="wrap copy">© <span id="year"></span> TUBIX. Всі права захищені.</div>
+</footer>
+
+<div class="fab">
+  <a class="fab-tg" data-tg-link href="https://t.me/" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></a>
+  <a class="fab-call" data-phone-link href="tel:+380671234567" aria-label="Подзвонити"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+</div>
+
+<!-- Modal: buy = call or request -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-x" aria-label="Закрити" onclick="closeModal()">×</button>
+    <h3 id="m-title">Замовлення</h3>
+    <p>Замовлення приймаємо по телефону. Подзвоніть або залиште заявку, і ми передзвонимо.</p>
+    <a class="btn btn-orange btn-block" data-phone-link href="tel:+380671234567">📞 <span data-phone-text>+38 (067) 123-45-67</span></a>
+    <button class="btn btn-outline btn-block" onclick="toForm()">Залишити заявку</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
