@@ -66,19 +66,17 @@
     if (email && !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Перевірте адресу пошти.'; msg.classList.add('err'); return; }
     if (fd.get('_honey')) return;
 
-    if (!C.formEmail) {
-      msg.innerHTML = 'Форма ще не підключена до пошти. Зателефонуйте нам: <a href="tel:' + C.phoneTel + '">' + C.phoneText + '</a>';
+    if (!C.orderUrl) {
+      msg.innerHTML = 'Форма ще не підключена. Зателефонуйте нам: <a href="tel:' + C.phoneTel + '">' + C.phoneText + '</a>';
       msg.classList.add('err'); return;
     }
-    var data = { 'Телефон': fd.get('Телефон'), "Ім'я": name, 'Пошта': email || '—', 'Товар': fd.get('Товар') || '—',
-      _subject: 'Нова заявка TUBIX: ' + name, _template: 'table', _captcha: 'false' };
-    if (email) data._replyto = email;
     var btn = form.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Надсилаємо…';
-    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(C.formEmail), {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
+    fetch(C.orderUrl.replace(/\/$/, '') + '/order', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: fd.get('Телефон'), email: email, name: name, product: fd.get('Товар') || '', website: fd.get('_honey') || '' })
     }).then(function (r) { return r.json(); }).then(function (r) {
-      if (r.success === 'false' || r.success === false) throw new Error(r.message);
+      if (!r.ok) throw new Error(r.error);
       form.reset(); document.getElementById('picked').hidden = true;
       msg.textContent = 'Дякуємо! Заявку прийнято, ми скоро передзвонимо.'; msg.classList.add('ok');
     }).catch(function () {
