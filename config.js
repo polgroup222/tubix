@@ -10,5 +10,5 @@ window.TUBIX = {
 
   // Адреса бота для заявок (Cloudflare Worker), наприклад "https://tubix-bot.ваше-імʼя.workers.dev"
   // Поки порожньо, форма просить подзвонити.
-  orderUrl: ""
+  orderUrl: "https://tubix-bot.dstym19.workers.dev"
 };
