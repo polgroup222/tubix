@@ -7,25 +7,46 @@
   document.querySelectorAll('[data-tg-link]').forEach(function (a) { if (C.telegram) a.href = C.telegram; a.target = '_blank'; a.rel = 'noopener'; });
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Products (edit names, prices, images here)
+  // Товари: тюбінг + польська камера (комплект). Ціни за розмірами змінюйте тут.
+  var PRICES = { 100: 1850, 120: 2100 };
   var products = [
-    { name: 'Тюбінг TUBIX Classic', size: '100 см', sale: true, load: 120, colors: ['#e53935', '#2ea8e0', '#22a35a', '#ffc21f', '#e84a8a'], price: 1650, old: 1990, img: 'img/tube-red.svg' },
-    { name: 'Тюбінг TUBIX Pro', size: '120 см', sale: true, load: 150, colors: ['#2ea8e0', '#ff7a1a', '#222', '#e53935'], price: 1690, old: 1990, img: 'img/tube-blue.svg' },
-    { name: 'Тюбінг TUBIX Junior', size: '70 см', sale: true, load: 40, colors: ['#22a35a', '#2ea8e0', '#e84a8a'], price: 690, old: 850, img: 'img/tube-green.svg' },
-    { name: 'Санки TUBIX Glide', size: '80 см', sale: true, load: 70, colors: ['#1d3fa8', '#e53935'], price: 650, old: 790, img: 'img/sled-blue.svg' },
-    { name: 'Тюбінг TUBIX Kids', size: '80 см', sale: true, load: 60, colors: ['#e84a8a', '#ffc21f', '#22a35a', '#2ea8e0'], price: 790, old: 990, img: 'img/tube-pink.svg' },
-    { name: 'Санки TUBIX Slide', size: '90 см', sale: true, load: 80, colors: ['#e53935', '#2ea8e0', '#22a35a'], price: 590, old: 750, img: 'img/sled-red.svg' }
+    { name: 'Веб-неон', desc: 'Темний фон, кольорові «павутинки»', imgs: ['img/p/web-1.jpg', 'img/p/web-2.jpg'] },
+    { name: 'Соцмережі рожевий', desc: 'Яскравий рожевий принт для дівчат', imgs: ['img/p/pink-1.jpg', 'img/p/pink-2.jpg'] },
+    { name: 'Соцмережі чорний', desc: 'Чорний принт зі значками', imgs: ['img/p/black-1.jpg', 'img/p/black-2.jpg'] },
+    { name: 'Нео-промені', desc: 'Темний тюбінг з кольоровими променями', imgs: ['img/p/rays-1.jpg', 'img/p/rays-2.jpg'] },
+    { name: 'Соти', desc: 'Сині соти на чорному', imgs: ['img/p/hex-1.jpg'] },
+    { name: 'Гейм-космос', desc: 'Синій космос з ігровими героями', imgs: ['img/p/game-1.jpg'] },
+    { name: 'Графіті', desc: 'Яскраві мазки фарби', imgs: ['img/p/paint-1.jpg'] }
   ];
+  var sel = products.map(function () { return 100; });
   var fmt = function (n) { return n.toLocaleString('uk-UA').replace(/\s/g, ' ') + ' ₴'; };
   document.getElementById('products').innerHTML = products.map(function (p, i) {
-    return '<article class="prod">' +
-      '<div class="prod-img"><img src="' + p.img + '" alt="' + p.name + '">' +
-      '<i class="badge badge-size">' + p.size + '</i>' + (p.sale ? '<i class="badge badge-sale">Акція</i>' : '') + '</div>' +
-      '<div class="prod-body"><h3>' + p.name + '</h3><p class="load">Макс. навантаження: ' + p.load + ' кг</p>' +
-      '<div class="dots">' + p.colors.map(function (c) { return '<span style="background:' + c + '"></span>'; }).join('') + '</div>' +
-      '<div class="price"><b>' + fmt(p.price) + '</b>' + (p.old ? '<s>' + fmt(p.old) + '</s>' : '') + '</div>' +
+    return '<article class="prod" data-i="' + i + '">' +
+      '<div class="prod-img"><img src="' + p.imgs[0] + '" alt="Тюбінг ' + p.name + '">' +
+      '<i class="badge badge-size" data-size>100 см</i></div>' +
+      (p.imgs.length > 1 ? '<div class="thumbs">' + p.imgs.map(function (u, k) { return '<button type="button" data-th="' + k + '" class="' + (k ? '' : 'on') + '"><img src="' + u + '" alt=""></button>'; }).join('') + '</div>' : '') +
+      '<div class="prod-body"><h3>Тюбінг «' + p.name + '»</h3><p class="load">' + p.desc + '<br>Комплект: чохол + якісна камера (Польща)</p>' +
+      '<div class="size-pick">' + [100, 120].map(function (z) { return '<button type="button" data-sz="' + z + '" class="' + (z === 100 ? 'on' : '') + '">' + z + ' см</button>'; }).join('') + '</div>' +
+      '<div class="price"><b data-price>' + fmt(PRICES[100]) + '</b></div>' +
       '<button class="btn btn-orange btn-block" data-buy="' + i + '">Купити</button></div></article>';
   }).join('');
+
+  document.getElementById('products').addEventListener('click', function (e) {
+    var card = e.target.closest('.prod'); if (!card) return;
+    var i = +card.dataset.i;
+    var sz = e.target.closest('[data-sz]');
+    if (sz) {
+      sel[i] = +sz.dataset.sz;
+      card.querySelectorAll('[data-sz]').forEach(function (b) { b.classList.toggle('on', b === sz); });
+      card.querySelector('[data-price]').textContent = fmt(PRICES[sel[i]]);
+      card.querySelector('[data-size]').textContent = sel[i] + ' см';
+    }
+    var th = e.target.closest('[data-th]');
+    if (th) {
+      card.querySelector('.prod-img img').src = products[i].imgs[+th.dataset.th];
+      card.querySelectorAll('[data-th]').forEach(function (b) { b.classList.toggle('on', b === th); });
+    }
+  });
 
   var chosen = '', qty = 1;
   function setQty(n) {
@@ -41,9 +62,9 @@
     var b = e.target.closest('[data-buy]');
     if (!b) return;
     var p = products[+b.dataset.buy];
-    chosen = p.name + ' (' + p.size + ') — ' + fmt(p.price);
+    chosen = 'Тюбінг «' + p.name + '», ' + sel[+b.dataset.buy] + ' см — ' + fmt(PRICES[sel[+b.dataset.buy]]);
     setQty(1);
-    document.getElementById('m-title').textContent = p.name;
+    document.getElementById('m-title').textContent = 'Тюбінг «' + p.name + '», ' + sel[+b.dataset.buy] + ' см';
     modal.hidden = false;
   });
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });

@@ -1,7 +1,7 @@
-# Graph Report - tubix  (2026-11-30)
+# Graph Report - tubix  (2026-12-01)
 
 ## Corpus Check
-- 8 files · ~4,094 words
+- 8 files · ~4,195 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1d6d80f3`
+- Built from commit: `e7fcddae`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,15 +23,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `fetch()` - 7 edges
-2. `TUBIX — правила проєкту` - 3 edges
-3. `TUBIX` - 3 edges
+2. `TUBIX` - 3 edges
+3. `TUBIX — правила проєкту` - 3 edges
 4. `chatIds()` - 2 edges
 5. `clean()` - 2 edges
 6. `hookSecret()` - 2 edges
 7. `json()` - 2 edges
 8. `text()` - 2 edges
 9. `tg()` - 2 edges
-10. `Робить graphify-out/graph.html сірим з темними крапками. Запускати після…` - 1 edges
+10. `ALLOWED_ORIGINS` - 1 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
