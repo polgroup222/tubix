@@ -15,7 +15,7 @@
     { name: 'Соцмережі чорний', desc: 'Чорний принт зі значками', imgs: ['img/p/black-1.jpg', 'img/p/black-2.jpg'] },
     { name: 'Нео-промені', desc: 'Темний тюбінг з кольоровими променями', imgs: ['img/p/rays-1.jpg', 'img/p/rays-2.jpg'] },
     { name: 'Соти', desc: 'Сині соти на чорному', imgs: ['img/p/hex-1.jpg'] },
-    { name: 'Гейм-космос', desc: 'Синій космос з ігровими героями', imgs: ['img/p/game-1.jpg'] },
+    { name: 'ROBLOX', desc: 'Синій космос з героями Roblox', imgs: ['img/p/game-1.jpg'] },
     { name: 'Графіті', desc: 'Яскраві мазки фарби', imgs: ['img/p/paint-1.jpg'] }
   ];
   var sel = products.map(function () { return 100; });
